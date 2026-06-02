@@ -1,0 +1,35 @@
+services:
+  metadata:
+    build: .
+    command: ["metadata", "--host", "0.0.0.0", "--port", "7000", "--chunk-size", "65536", "--replication", "2"]
+    ports:
+      - "7000:7000"
+
+  node-a:
+    build: .
+    command: ["node", "--id", "node-a", "--host", "node-a", "--port", "7101", "--data-dir", "/data", "--metadata-host", "metadata"]
+    depends_on:
+      - metadata
+    volumes:
+      - node-a-data:/data
+
+  node-b:
+    build: .
+    command: ["node", "--id", "node-b", "--host", "node-b", "--port", "7102", "--data-dir", "/data", "--metadata-host", "metadata"]
+    depends_on:
+      - metadata
+    volumes:
+      - node-b-data:/data
+
+  node-c:
+    build: .
+    command: ["node", "--id", "node-c", "--host", "node-c", "--port", "7103", "--data-dir", "/data", "--metadata-host", "metadata"]
+    depends_on:
+      - metadata
+    volumes:
+      - node-c-data:/data
+
+volumes:
+  node-a-data:
+  node-b-data:
+  node-c-data:
